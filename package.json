@@ -1,6 +1,6 @@
 {
   "name": "caramelo-sdd",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Spec-Driven Development para Claude Code: fluxo /caramelo:spec -> plan -> tasks -> implement -> review -> verify, com subagentes de DDD, OWASP Top 10, SOLID/DRY/KISS, revisao de codigo, testes, API, persistencia e diagramas.",
   "type": "module",
   "bin": {

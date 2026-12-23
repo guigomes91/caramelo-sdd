@@ -6,6 +6,7 @@
 | **Estado** | rascunho \| em revisao \| aprovada \| implementada |
 | **Data** | <AAAA-MM-DD> |
 | **Autor** | <nome> |
+| **Contexto delimitado** | [`<contexto>`](../../contexts/<contexto>.md) |
 
 ## 1. Problema
 
@@ -37,6 +38,11 @@ Critérios de aceite:
 - **AC-02.1** — ...
 
 ## 5. Regras de negócio e invariantes
+
+Do contexto, tocadas por esta feature: <INV-xx, RA-xx>
+Termos novos propostos: <termo — significado exato>
+
+Específicas desta feature:
 
 - RN-01 — <o que nunca pode acontecer, em qualquer caminho>
 

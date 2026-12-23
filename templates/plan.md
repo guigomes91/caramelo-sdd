@@ -16,7 +16,11 @@ Um parágrafo: o caminho escolhido e por quê.
 
 ## 3. Desenho de domínio
 
-**Contexto delimitado**: <nome>
+**Contexto delimitado**: [`<contexto>`](../../contexts/<contexto>.md)
+
+| Restrição herdada | Como o plano a respeita |
+| --- | --- |
+| INV-xx / RA-xx | |
 
 | Agregado | Raiz | Invariantes que protege | Repositório |
 | --- | --- | --- | --- |

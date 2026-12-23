@@ -40,10 +40,27 @@ Em qualquer modo, `npx github:guigomes91/caramelo-sdd doctor` mostra o que está
 
 ---
 
+## A pilha de contexto
+
+O modelo é stateless: a janela de contexto de cada requisição é a única fonte da verdade. Por isso o fluxo trata cada conversa como um processo delimitado e monta sempre as mesmas quatro camadas:
+
+| Camada | O que fixa | Onde mora |
+| --- | --- | --- |
+| 1. Sistema e papel | persona, perspectiva, limites de autoridade, escopo | `agents/*.md` |
+| 2. Linguagem onipresente | termos aprovados, sinônimos proibidos, significado exato | `docs/contexts/<contexto>.md` |
+| 3. Regras e restrições | invariantes `INV-*`, regras de arquitetura `RA-*`, formato de resposta | `docs/contexts/<contexto>.md`, `CLAUDE.md`, ADRs |
+| 4. Tarefa imediata | a solicitação pontual | o passo do fluxo |
+
+A tarefa nunca revoga as camadas acima dela: se exigir violar uma regra aprovada, o agente para e leva o conflito a você. Termos e regras inferidos entram como `proposto` e só obrigam depois que você os aprova.
+
+Projeto que já usava o Caramelo: rode `/caramelo:init` de novo para criar `docs/contexts/`. Ele preserva o que existe.
+
+---
+
 ## O fluxo
 
 ```
-/caramelo:init        uma vez por projeto — estrutura docs/ + CLAUDE.md com as convenções reais
+/caramelo:init        uma vez por projeto — estrutura docs/, contextos delimitados e CLAUDE.md com as convenções reais
       ↓
 /caramelo:spec        requisitos REQ-xx + critérios de aceite AC-xx.y verificáveis  → spec.md
       ↓
@@ -64,6 +81,8 @@ Cada feature vive em uma pasta:
 
 ```
 docs/
+├── contexts/
+│   └── identidade.md    # linguagem onipresente, invariantes e regras
 ├── specs/
 │   └── verificacao-email/
 │       ├── spec.md      # o que precisa ser verdade
@@ -109,7 +128,7 @@ Os agentes foram escritos para evitar os três fracassos típicos de revisão au
 ## Personalizar
 
 - **Convenções do projeto**: o `CLAUDE.md` que `/caramelo:init` escreve é lido por todos os agentes. É ali que entram idioma, comandos de teste e regras de camada.
-- **Templates**: `templates/spec.md`, `plan.md`, `tasks.md` e `adr.md` — edite à vontade, as skills usam o que estiver lá.
+- **Templates**: `templates/spec.md`, `plan.md`, `tasks.md`, `adr.md`, `context.md` (contexto delimitado) e `briefing.md` (formato das 4 camadas) — edite à vontade, as skills usam o que estiver lá.
 - **Fluxo**: cada passo é um `skills/<nome>/SKILL.md` em Markdown. Não há código escondido.
 
 ---

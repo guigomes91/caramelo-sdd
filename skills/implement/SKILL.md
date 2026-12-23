@@ -11,9 +11,13 @@ Alvo: **$ARGUMENTS**
 
 Subagentes deste fluxo: use `caramelo:<nome>` quando o plugin estiver instalado, ou `<nome>` em instalacao vendor.
 
+## Pilha de contexto
+
+Leia `${CLAUDE_PLUGIN_ROOT}/templates/briefing.md` e siga-o neste passo. Monte a pilha para voce mesmo antes de escrever codigo; a camada 4 e **uma** tarefa. Todo subagente recebe um briefing com as quatro camadas, nesse formato: ele nao ve esta conversa.
+
 ## 1. Situe-se
 
-1. Leia `docs/specs/$0/tasks.md`, `spec.md` e `plan.md`.
+1. Leia `docs/specs/$0/tasks.md`, `spec.md`, `plan.md` e o arquivo de contexto apontado pela spec. Se nao houver arquivo de contexto para a area, avise, siga com o vocabulario do codigo como premissa e sugira `/caramelo:init`.
 2. Escolha a tarefa: a indicada em `$1`, ou a primeira nao marcada.
 3. Releia os criterios de aceite que a tarefa cobre. Eles sao o contrato — nao o seu julgamento de "o que ficaria melhor".
 4. Leia os arquivos que vai alterar **inteiros**, e um vizinho parecido, para seguir o padrao local: nomenclatura, idioma, tratamento de erro, estilo de teste.
@@ -21,6 +25,8 @@ Subagentes deste fluxo: use `caramelo:<nome>` quando o plugin estiver instalado,
 ## 2. Implemente
 
 - Escreva codigo que se parece com o codigo em volta. Convencao do repositorio ganha de preferencia pessoal.
+- Nomes novos usam os termos aprovados; sinonimo proibido nao entra em codigo novo.
+- Se a tarefa so fecha violando um `INV-*` ou `RA-*` aprovado, **pare** e apresente o conflito. Nao contorne.
 - Fique **dentro da tarefa**. Problema encontrado fora dela: anote para reportar no fim, nao conserte de passagem.
 - Escreva o teste da tarefa, no nivel que o `tasks.md` definiu. O teste tem de falhar se a regra for quebrada — teste que passa com a implementacao vazia nao serve.
 - Trate os casos de erro que os criterios citam. Caminho de erro ausente e a divida mais comum deste passo.
@@ -32,7 +38,7 @@ Rode o que o projeto oferece: compilacao, linter, testes da area. Relate a saida
 
 ## 4. Revisao rapida antes de fechar
 
-Dispare em paralelo, com o diff da tarefa como alvo:
+Dispare em paralelo, com o diff da tarefa como alvo na camada 4 do briefing:
 
 - **code-reviewer** — defeito de comportamento no que foi escrito.
 - **clean-code** — qualidade, no limite de poucos achados.
