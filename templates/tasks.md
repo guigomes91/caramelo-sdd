@@ -1,6 +1,6 @@
 # Tarefas — <NOME DA FEATURE>
 
-Spec: [`spec.md`](./spec.md) · Plano: [`plan.md`](./plan.md)
+Spec: [`spec.md`](./spec.md) · Plano: [`plan.md`](./plan.md) · Contexto: [`<contexto>`](../../contexts/<contexto>.md)
 
 Regra: cada tarefa deixa o repositório funcionando no fim. Nada de "parte 1 que não compila".
 
@@ -9,6 +9,7 @@ Regra: cada tarefa deixa o repositório funcionando no fim. Nada de "parte 1 que
 - [ ] ## T-01 — <título no imperativo>
 
   **Cobre**: REQ-01 · AC-01.1, AC-01.2
+  **Regras aplicáveis**: <INV-xx, RA-xx, RN-xx, ou nenhuma>
   **Depende de**: —
   **Arquivos previstos**:
   - criar `<caminho>`
@@ -22,6 +23,7 @@ Regra: cada tarefa deixa o repositório funcionando no fim. Nada de "parte 1 que
 - [ ] ## T-02 — <título>
 
   **Cobre**: AC-02.1
+  **Regras aplicáveis**: <INV-xx, RA-xx, RN-xx, ou nenhuma>
   **Depende de**: T-01
   **Arquivos previstos**:
   - alterar `<caminho>`

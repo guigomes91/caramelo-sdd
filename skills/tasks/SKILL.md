@@ -9,9 +9,13 @@ disable-model-invocation: true
 
 Spec: **$ARGUMENTS**
 
+## Pilha de contexto
+
+Leia `${CLAUDE_PLUGIN_ROOT}/templates/briefing.md` e siga-o neste passo. Aqui nao ha delegacao: monte a pilha para voce mesmo.
+
 ## 1. Carregue
 
-Leia `docs/specs/$ARGUMENTS/spec.md` e `plan.md`. Se o plano nao existir, diga para rodar `/caramelo:plan $ARGUMENTS` primeiro e pare.
+Leia `docs/specs/$ARGUMENTS/spec.md`, `plan.md` e o arquivo de contexto apontado pela spec. Se o plano nao existir, diga para rodar `/caramelo:plan $ARGUMENTS` primeiro e pare.
 
 ## 2. Quebre
 
@@ -20,8 +24,9 @@ Este passo e seu: nao delegue. Voce tem a spec e o plano em maos, e a tarefa e m
 Cada tarefa precisa de:
 
 - **ID** `T-01`, `T-02`, na ordem de execucao.
-- **Titulo** em uma linha, no imperativo.
+- **Titulo** em uma linha, no imperativo, com os termos aprovados.
 - **Requisitos cobertos**: `REQ-xx`, `AC-xx.y`. Tarefa que nao cobre nenhum criterio e suspeita — ou e infraestrutura necessaria (diga isso) ou e escopo inventado (remova).
+- **Regras aplicaveis**: os `INV-*`, `RA-*` e `RN-*` que a tarefa pode violar, ou "nenhuma". Com isso a tarefa se basta em uma sessao nova, sem depender desta conversa.
 - **Arquivos previstos**: criar / alterar.
 - **Criterio de pronto**: comportamento observavel, nao "codigo escrito".
 - **Teste que prova**: qual teste, em que nivel. Se a tarefa nao e testavel, explique por que.

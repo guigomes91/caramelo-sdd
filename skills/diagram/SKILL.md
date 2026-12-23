@@ -10,6 +10,10 @@ Pedido: **$ARGUMENTS**
 
 Subagentes deste fluxo: use `caramelo:<nome>` quando o plugin estiver instalado, ou `<nome>` em instalacao vendor.
 
+## Pilha de contexto
+
+Leia `${CLAUDE_PLUGIN_ROOT}/templates/briefing.md` e siga-o neste passo. Todo subagente recebe um briefing com as quatro camadas, nesse formato: ele nao ve esta conversa.
+
 ## 1. Traduza o pedido em pergunta
 
 Um diagrama responde uma pergunta. "Diagrama do sistema" nao e pergunta. Antes de delegar, decida qual destas e a pergunta real — e se o pedido for ambiguo e importar, pergunte ao usuario em uma linha:
@@ -25,7 +29,7 @@ Se o pedido abrange mais de uma pergunta, produza mais de um diagrama simples em
 
 ## 2. Delegue
 
-Chame o **diagrammer** com: a pergunta, os arquivos ou a area do codigo onde ele deve ler o mecanismo, o tipo de diagrama escolhido, o formato (Mermaid por padrao; HTML ou SVG so se o usuario pediu) e o destino (por padrao `docs/diagrams/<slug>.md`; `docs/specs/<slug>/` quando o diagrama pertence a uma feature).
+Chame o **diagrammer** com o briefing: nas camadas 2 e 3, o arquivo de `docs/contexts/` da area, se houver; na camada 4, a pergunta, os arquivos ou a area do codigo onde ele deve ler o mecanismo, o tipo de diagrama escolhido, o formato (Mermaid por padrao; HTML ou SVG so se o usuario pediu) e o destino (por padrao `docs/diagrams/<slug>.md`; `docs/specs/<slug>/` quando o diagrama pertence a uma feature).
 
 Instrua: rotular todas as arestas com protocolo e dado, nao desenhar componente que nao foi localizado no repositorio, e marcar o que for inferencia.
 
